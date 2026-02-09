@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>San Valentín 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff7aa2, #ff9ac6);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #c0657c;
+      padding: 25px;
+      border-radius: 25px;
+      text-align: center;
+      max-width: 360px;
+      width: 90%;
+      color: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 5;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin: 15px 0;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin: 15px 0;
+    }
+
+    /* CONTENEDOR DE BOTONES */
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+      position: relative;
+      height: 60px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 22px;
+      font-size: 16px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background: #ff2f6d;
+      color: white;
+      font-size: 18px;
+      z-index: 2;
+    }
+
+    #no {
+      background: #ff8fab;
+      color: white;
+      position: relative;
+    }
+
+    .message {
+      display: none;
+      font-size: 22px;
+      margin-top: 20px;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* CORAZONES */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 22px;
+      animation: floatUp linear forwards;
+      color: #ff2f6d;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>💖 Hola, amor 💖</h1>
+
+    <p>Tengo una pregunta muy importante para ti…</p>
+
+    <h2>¿Quieres ser mi San Valentín? 💘</h2>
+
+    <!-- FOTO -->
+    <img src="mailov.jpg" alt="Nosotros ❤️">
+
+    <div class="buttons">
+      <button id="yes" onclick="aceptar()">Sí 💖</button>
+      <button id="no" onclick="moverNo()">No 😳</button>
+    </div>
+
+    <div class="message" id="message">
+      💖 Sabía que dirías que sí 💖<br>
+      Te amo muchísimo 😘
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+
+    function moverNo() {
+      const x = (Math.random() * 120) - 60;
+      const y = (Math.random() * 60) - 30;
+
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function aceptar() {
+      document.querySelector(".buttons").style.display = "none";
+      document.getElementById("message").style.display = "block";
+      lanzarCorazones();
+    }
+
+    function lanzarCorazones() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
